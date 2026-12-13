@@ -9,7 +9,7 @@ Vast customization for Epip's features is available through an in-game [settings
 ## Download & links
 
 !!! info ""
-    **[Latest release download, v1075](patchnotes.md) - 1/04/26, The 5th anniversary patch!**
+    **[Latest release download, v1076](patchnotes.md) - 13/12/26, The small update for big parties**
 
     See the [patchnotes](patchnotes.md) page for the latest additions.
 

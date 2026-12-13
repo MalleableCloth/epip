@@ -1,9 +1,9 @@
 Having started out as a mod for Epic Encounters 2, Epip features numerous QoL improvements targeting it, as well as a few miscellaneous features.
 
-## B/H Overheads
-A *"Show B/H"* keybind exists that will display Battered & Harried of nearby characters in combat while held. Stacks that meet the tier 3 requirement will be shown with higher opacity.
+## Overhead Infos
+A *"Show overhead healthbars"* keybind exists that will display healthbars and Battered & Harried of nearby characters in combat while held. Stacks that meet the tier 3 requirement will be shown with higher opacity.
 
-<center markdown="1">![BH Overheads feature.](img/ui/bhoverheads.png)</center>
+<center markdown="1">![BH Overheads feature.](../Features/img/overheadinfos/health_bars.png)</center>
 
 ## Ascension/Meditate
 

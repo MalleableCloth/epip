@@ -1,12 +1,140 @@
 # Changelog & Downloads
 
-## v1075 - 1/04/2026 - The 5th Anniversary Update!
+## v1076 - 13/12/2026 - The small update for big parties
+
 !!! info ""
-    [Download here](https://drive.google.com/file/d/1sKYz1uJM2u3Z5vsp4vXke_rFDjcCBo14/view?usp=drive_link). Place the `.pak` within `\Documents\Larian Studios\Divinity Original Sin 2 Definitive Edition\Mods` as with any other mod.
+    [**Download here**](https://drive.google.com/file/d/1eqP7CYoclhk6dAspSjqfEAPgb47Tlyc3/view?usp=drive_link).
+    
+    Place the `.pak` within `\Documents\Larian Studios\Divinity Original Sin 2 Definitive Edition\Mods` as with any other mod.
 
     **[Requires Norbyte's Script Extender.](https://github.com/Norbyte/ositools/releases/tag/updater_v5)** 
     
     Load after Epic Encounters Core & Origins if you have it; load order does not matter otherwise.
+
+This update makes numerous **UX improvements when playing with large party mods**, fixing design flaws with the vanilla UIs that made playing with 5+ characters cumbersome.
+
+Additionally, some new general features have been added, such as overhead healthbars, and the ability to move in combat only as far as 1 AP allows.
+
+This patch also brings large **performance improvements** to the mod, improving both framerate and frame pacing.
+
+Also, merry christmas btw - starting from December 18th, the settings menu will be spreading holidays cheer! 🎄
+
+## Improvements for large parties
+- The **Player Portraits UI** can now be scrolled with mouse wheel when hovering over, or through a scrollbar that shows up on hover
+    - This is automatically enabled when you have 5+ party members
+
+<center markdown="1">![Scrollable Player Portraits UI.](Features/img/misc/scrollable_player_info.gif)</center>
+<center markdown="1"><i>Scrollable Player Portraits UI.</i></center>
+
+- In the **Trade UI**, party member portraits will no longer overflow if you have >4 party members, and you can now scroll through them with mouse wheel or the newly-added buttons
+
+![type:video](https://www.youtube.com/embed/AQxWFDVTH4o)
+
+- In the **"Party Management" UI**, you can now scroll the character portraits with shift+mouse wheel or the new buttons to assign characters beyond the 4th
+    - This means you no longer have to use the workaround of kicking players and reordering the characters outside the UI!
+
+![type:video](https://www.youtube.com/embed/1clkgo4x5zM)
+
+- Added a *"Party members"* menu type to [**Radial Menus**](Features/RadialMenus.md), which shows your party's characters and allows switching between them
+    - When playing with 5+ party members, this allows you to select the additional characters on controller, which the vanilla wheel UI otherwise does not show
+    - Shift+clicking or Right Trigger + A on a character will chain/unchain them to your current character
+
+<center markdown="1">![Party members radial menu.](Features/img/radialmenus/party_menu.png)</center>
+<center markdown="1"><i>Party members radial menu.</i></center>
+
+## New combat-related features
+Various new improvements to combat have been added:
+
+- You can now shift+click to move your character only as far as their free movement allows (ex. from Pawn & leftover movement)
+    - This allows you to click far away from your character but have them stop moving before their next AP is spent - so you don't need to pixel-hunt for that optimal spot!
+- Added a **"Delay turn"** keybind, unbound by default
+- Added an **"End turn hold duration"** setting in the "Miscellaneous QoL" tab
+    - This makes the vanilla end turn keybind require to be held for a while before actually ending the turn
+    - When holding down the keybind, a progress bar overlay will be shown over the "End turn" button in the UI
+    - Clicking the end turn button is unaffected
+
+<center markdown="1">![Overlay shown when "End turn duration" is set.](Features/img/misc/hold_to_end_turn.gif)</center>
+<center markdown="1"><i>Overlay shown when "End turn duration" is set.</i></center>
+
+Most of these features were inspired by playing Arena mode with modding buddies [Luxen](https://steamcommunity.com/id/Luxen7/myworkshopfiles/?appid=435150) & [Strongpass](https://steamcommunity.com/id/Strongpass/myworkshopfiles/?appid=435150), so shoutouts to them! Their arena mods are epic.
+
+## Overhead Infos
+The *"Show Battered/Harried"* keybind has been rebranded to *"Show overhead health bars"* and now also displays vitality & armor bars over enemies. You can find it in the "Keybinds" tab of the [Epip Settings Menu](Features/SettingsMenu.md).
+
+<center markdown="1">![Overhead healthbars and Battered/Harried indicators.](Features/img/overheadinfos/health_bars.png)</center>
+<center markdown="1"><i>Overhead healthbars and Battered/Harried indicators.</i></center>
+
+Additionally, these overhead UIs are now sorted so that the ones for characters closer to the camera are shown on top.
+
+## Performance improvements
+Given its scale, Epip has been a complex mod scripting-wise for a long time now, but many of its core scripting libraries had inefficiencies that were long-overdue to improve.
+
+This patch makes optimizations to the mod's scripting frameworks to reduce lua CPU & RAM usage:
+
+- In testing, this **increased FPS by ~4%** in idle scenarios
+- **Load times have been decreased by ~0.2s**, including Lua reset time
+- Per-frame lua memory allocations have been decreased by ~80%, which theoretically should decrease any performance hitches from garbage collection, helping with frame pacing
+
+## [Hotbar](Features/Hotbar.md)
+- Hotkey labels are now left-aligned so they don't overflow when using longer keybinds
+- Fixed keybinds for the 10th slot not working
+    - Fun fact: for Larian, this is the "0th slot"
+
+## Other miscellaneous changes
+- **[World Tooltips](Features/TooltipAdjustments.md#world-tooltips)**: Added a new "Highlight unlooted containers/corpses" setting to the World Tooltip UI settings, which appends a smol * star to the tooltips of containers/corpses that have not yet been looted
+
+<center markdown="1">![Marker added when "Highlight unlooted containers/corpses" is enabled.](Features/img/tooltipadjustments/world_tooltips_highlight_unlooted.png)</center>
+<center markdown="1"><i>Marker added when "Highlight unlooted containers/corpses" is enabled.</i></center>
+
+- **[Inventory multi-select](Features/InventoryMultiSelect.md)**: added sound effects when multi-selecting within containers
+- **[Vanity](Features/Vanity.md)**: cleaned up equipment names to remove any remaining technical prefixes
+    - Vanilla uniques have also been moved to a new "Uniques" category, instead of ending up in "Other"
+- Spanish translation has received major updates, thanks to [Anacronica](https://www.nexusmods.com/profile/Anacronica/mods?gameId=2569) - also check out their mods!
+- The ["Keywords & Stats" tab](Features/UI.md#character-sheet) is now named "Stats & Misc." when not using Epic Encounters
+- Pressing shift now refreshes status tooltips & tooltips in the Examine UI
+- Various strings that were previously English-only have been made translatable, particularly within Quick Examine and the Hotbar context menu
+
+## Other fixes
+- **[Quick Loot](Features/QuickLoot.md)**: fixed Lucky Charm not applying correctly if the party had >10 Lucky Charm
+- **[Codex](Features/Codex.md)**: fixed tooltips not disappearing when closing the UI
+
+## In other news
+The Fishing mod's development has been in hiatus. I still intend to finish it, but it's going to need more time.
+
+The major features are done, but there remains a lot of design & scripting work for the "fish essences" (ie. fish runes) rewards.
+
+Initially, the fish you'd catch were going to be usable as simple stat-boosting runes, but I decided to increase the scope by making them work like mini-Artifacts from Epic Encounters, to give the mod more gameplay value in a serious run:
+
+<center markdown="1">![One of the many "fish" you can fish and slot into your gear.](img/showcase/fishing_runes_teaser.png)</center>
+<center markdown="1"><i>One of the many "fish" you can fish and slot into your gear.</i></center>
+
+That's not to say that I haven't been working on other Divinity™ stuff in the meantime~
+
+## For modders
+- This update *technically* contains small breaking changes due to refactors made for the performance improvements - however, they concern incredibly niche "tricks" with the framework that are highly unlikely to affect any mod out there
+    - Particularly, metatables for OOP class instances are now shared rather than each instance having their own copy. This means changing them will now affect all instances.
+    - **ie. if you were using only the API you see in the LLS annotations, your mod should work perfectly fine in v1076**
+- When "Out of season April Fools jokes" dev setting is enabled, the message box warning about anniversary shenigans will not show unless it's actually April 1st
+- Showing skill & status IDs in developer mode now requires holding shift
+
+<details markdown="1">
+<summary>Technical stuff</summary>
+- Many optimizations, mostly in regard to tick listeners, upvalues of global functions, event dispatching, and caching of technical tables that the OOP library was needlessly re-creating for each class instance
+- **InputLib**:
+    - Mouse and controller motion no longer triggers KeyPressed/KeyReleased events
+    - Added RegisterActionExecutedListener() and RegisterActionReleasedListener()
+- **Generic HotbarSlot prefab**: added support for per-frame updates by setting update delay to 0 (not recommended)
+- **Hotbar**: added CanUseHotbar hook
+- Removed some redundant warning messages (ex. from loading settings before they're registered)
+- Fixed an error in CombatLib when fetching entities right when they left combat
+- Removed a lot of dead code (ex. Vanity context menu UI)
+- It's no longer possible to open a new message box while one is already open, to prevent the very-common soft-lock this causes
+- **AMERUI**: fixed ClientExitedUI, ClientUIChanged events not firing
+- Removed `Library:FireGlobalEvent()`
+- **CharacterLib**: added an enum for CharacterTask IDs
+</details>
+
+## v1075 - 1/04/2026 - The 5th Anniversary Update!
 
 As of 1st of April, Epip is now 5️⃣ years old! That's half a decade of Epiping! ![Epiparty emoji](img/epiparty.png){: style="width:auto;height:32px; margin:0; vertical-align: middle;" }
 
@@ -96,7 +224,7 @@ Transmog has received some improvements:
 
 ---
 
-### [Quick Examine](Features/QuickExamine.md)
+### [Quick Examine](index.md#quick-examine)
 - Added a "Talents" widget. Hover over talent names to see their tooltips.
 - Resources display now shows movement distance, and the labels have been compacted to save space
 
@@ -109,7 +237,7 @@ Transmog has received some improvements:
 
 ---
 
-### [Combat Log]((index.md#combat-log))
+### [Combat Log](index.md#combat-log)
 - Added "Absorbed Damage" and "Deaths" filters
     - The "Death" filter only includes the death reason messages (ex. "X was burnt to a crisp"), it does not filter out kills ("X killed Y")
         - This helps to declutter redundant extra messages, as for skill kills, the game normally sends 2 messages (the death one and the "X killed Y" message)
